@@ -124,8 +124,7 @@ for accuracy figures and when the construction cost pays off.
 ## Automatic differentiation
 
 All algorithms are generic over the number type, so solar positions are differentiable
-with [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl) out of the box, with
-no extension package needed:
+with [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl) out of the box:
 
 ```julia
 using ForwardDiff

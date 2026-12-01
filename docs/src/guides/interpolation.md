@@ -25,7 +25,7 @@ solar_position(obs, dt, alg)
 
 ## Accuracy
 
-The interpolant can reproduce the wrapped algorithm to well below its own inherent 
+The interpolant can reproduce the wrapped algorithm to well below its own inherent
 accuracy.
 
 ```@example interp
@@ -72,7 +72,7 @@ This can for example be useful to simulate tracker control loops.
 
 ## Out of range queries
 
-Queries outside `tspan` throw by default, to prevent silent fallback to the slower exact 
+Queries outside `tspan` throw by default, to prevent silent fallback to the slower exact
 algorithm:
 
 ```@example interp
@@ -84,7 +84,7 @@ end
 ```
 
 Pass `out_of_range = :fallback` to get the wrapped algorithm outside the span
-instead. 
+instead.
 
 ```@example interp
 alg_fb = Interpolated(

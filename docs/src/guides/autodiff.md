@@ -1,13 +1,8 @@
 # [Automatic Differentiation](@id automatic-differentiation)
 
 The [`Observer{T}`](@ref SolarPosition.Positioning.Observer) element type is only
-constrained to `Real`, so dual numbers flow through every algorithm and solar
-positions are differentiable with
-[ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl). No extension package is
-needed. This gives exact derivatives of elevation or azimuth with respect to latitude,
-longitude, and altitude, which is useful for tracker and panel orientation
-optimization. See the [Numeric Precision](@ref numeric-precision) guide for the
-supported number types themselves.
+constrained to `Real`, so solar positions are differentiable with
+[ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl).
 
 ```@example autodiff
 using SolarPosition
@@ -22,13 +17,10 @@ grad = ForwardDiff.gradient(
 )
 ```
 
-Gradients also pass through refraction models, and nested duals give second
-derivatives. Time is a `DateTime`, not a number, so derivatives with respect to time
-are not available through this route. Differentiate through a wrapper that maps a
-number to a `DateTime` if you need them.
+Time is a `DateTime`, not a number, so derivatives with respect to time are not available
+through this route.
 
-A refraction model's own parameters are differentiable inputs too. The model types and
-the result types promote, so a dual valued pressure needs no change to the observer:
+A refraction model's own parameters are differentiable inputs too:
 
 ```@example autodiff
 ForwardDiff.derivative(
@@ -37,10 +29,7 @@ ForwardDiff.derivative(
 )  # degrees of apparent elevation per pascal
 ```
 
-[`Interpolated`](@ref SolarPosition.Positioning.Interpolated) differentiates as well. Its
-interpolants cover only the geocentric quantities, which depend on time alone, so the
-duals travel through the topocentric half it shares with the wrapped algorithm and the
-derivatives match that algorithm's to roundoff.
+[`Interpolated`](@ref SolarPosition.Positioning.Interpolated) differentiates as well.
 
 ## DifferentiationInterface
 

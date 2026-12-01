@@ -5,10 +5,8 @@ calculations, such as determining solar transit, sunrise, and sunset times for a
 location and date.
 
 For now, only the analytical [SPA](@ref spa-algorithm) algorithm is supported for these
-utility functions. This algorithm was developed by [Jean Meeus](https://en.wikipedia.org/wiki/Jean_Meeus)
-in his book *Astronomical Algorithms* [MEEUS91](@cite) and is widely used in the
-astronomical community for solar position calculations, particularly because it is
-relatively accurate but computationally efficient and simple to implement.
+utility functions. This algorithm was published by [RA04](@cite) and builds on the book
+*Astronomical Algorithms* by [Jean Meeus](https://en.wikipedia.org/wiki/Jean_Meeus) [MEEUS91](@cite).
 
 ## Sunrise, Sunset, and Solar Noon
 

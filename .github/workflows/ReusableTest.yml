@@ -44,6 +44,10 @@ jobs:
         uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+        with:
+          # the default forces the latest version of every compat entry on Dependabot and
+          # CompatHelper pull requests, which cannot resolve on the LTS
+          force_latest_compatible_version: false
       - uses: julia-actions/julia-processcoverage@v1
         if: ${{ inputs.run_codecov }}
       - uses: codecov/codecov-action@v7

@@ -126,11 +126,4 @@ Measured on 16 Julia threads on an 8-core AMD Ryzen 7 8845HS with
 | SPA       | `Float64`  | 1.94 µs    | 0.30 µs    | 6.4×    |
 | SPA       | `Float128` | 226 µs     | 29.7 µs    | 7.6×    |
 
-Times are per timestamp. The scaling follows arithmetic intensity. PSA at machine
-precision is so cheap that writing the output array dominates, and memory bandwidth
-limits the speedup to about 3×. SPA does enough trigonometry per timestamp to keep all
-cores busy and reaches the ideal scaling for 8 physical cores. `Float128` is pure
-software arithmetic and scales best of all, so threading recovers most of its cost:
-threaded `Float128` SPA is only about 15× slower than serial `Float64` SPA instead of
-118×. Threading and reduced precision also compose in the other direction, since
-threaded `Float32` SPA is 9.4× faster than serial `Float64`.
+Times are per timestamp.

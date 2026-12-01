@@ -117,10 +117,6 @@ figures and when the construction cost pays off.
 
 ## Automatic differentiation
 
-All algorithms are generic over the number type, so solar positions are differentiable
-with [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl) out of the box, with no
-extension package needed:
-
 ```@example srt
 using ForwardDiff
 
@@ -130,15 +126,9 @@ ForwardDiff.gradient(
 )
 ```
 
-The [Automatic Differentiation](@ref automatic-differentiation) guide shows gradients
-through refraction models, panel orientation optimization, and a single axis tracker
-example.
+See the [Automatic Differentiation](@ref automatic-differentiation) guide.
 
 ## Uncertainty propagation
-
-The same genericity makes the algorithms work with
-[Measurements.jl](https://github.com/JuliaPhysics/Measurements.jl), again with no
-extension package needed:
 
 ```@example srt
 using Measurements
@@ -146,26 +136,14 @@ using Measurements
 pos = solar_position(Observer(52.35888 ± 0.01, 4.88185 ± 0.01), DateTime(2023, 6, 21, 12))
 ```
 
-Correlations are tracked, so results that share an input stay consistent. Zenith is
-derived from elevation, and their sum therefore carries no uncertainty at all:
-
-```@example srt
-pos.elevation + pos.zenith
-```
-
-The [Uncertainty Propagation](@ref uncertainty-propagation) guide covers uncertain
-refraction parameters and the sunrise and sunset event times, which need
-[`transit_sunrise_sunset_seconds`](@ref) to keep their uncertainty.
+See the [Uncertainty Propagation](@ref uncertainty-propagation) guide.
 
 ## Numeric precision
 
 The computation runs at the precision of the
 [`Observer{T}`](@ref SolarPosition.Positioning.Observer) element type. `Float32`,
-`Float64`, `Float128`, and `BigFloat` are supported. A refraction model's own parameter
-type promotes with the observer's, so build the model at the same precision to keep a
-narrow result narrow. See the
-[Numeric Precision](@ref numeric-precision) guide for measured accuracy and runtime of
-every algorithm at each precision, including multithreaded benchmarks.
+`Float64`, `Float128`, and `BigFloat` are supported. See the
+[Numeric Precision](@ref numeric-precision) guide.
 
 ## Refraction correction algorithms
 

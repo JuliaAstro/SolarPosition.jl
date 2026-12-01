@@ -47,9 +47,7 @@ solar_position(obs, times).elevation
 ## How much does a coordinate error matter?
 
 A GPS fix carries its own uncertainty, so a natural question is how much of it reaches the
-computed angles. Converting a horizontal position uncertainty in metres into degrees of
-latitude and longitude answers it directly, and sweeping that uncertainty shows the whole
-picture at once.
+computed angles.
 
 ```@example uncertainty
 m_per_deg_lat = 111_320.0
@@ -107,18 +105,6 @@ xlims!(ax, 0.008, 5000)
 axislegend(ax; position = :rb, framevisible = false)
 fig
 ```
-
-Propagation is linear to first order, so both curves are straight on log axes: about
-9.0e-6° of elevation and 2.8e-5° of azimuth per metre of position error. A consumer fix
-good to 5 m therefore costs 4.5e-5° in elevation and 1.4e-4° in azimuth.
-
-Azimuth is the more sensitive of the two, and it reaches SPA's stated ±0.0003° at about
-11 m of position error, where elevation needs 33 m. Against PSA's ±0.0083° the margins are
-300 m and 920 m.
-
-So for a PSA-class algorithm the coordinates are never the limiting factor. For SPA at the
-weaker end of a consumer fix the two are comparable, which is worth knowing before blaming
-a disagreement on the algorithm.
 
 ## Refraction parameters
 

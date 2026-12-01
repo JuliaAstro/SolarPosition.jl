@@ -144,10 +144,7 @@ SolarPosition.Positioning.Iqbal
 ## [Michalsky](@id michalsky-algorithm)
 
 The Michalsky algorithm evaluates the approximate solar position series of the
-Astronomical Almanac, as presented by [Mic88](@cite). The azimuth quadrant is resolved
-with the correction of [Spe89](@cite), so the result is valid in both hemispheres, and the
-Julian date can be computed either as the original paper does or exactly, which matters
-outside the 1950 to 2050 window that the paper's accuracy claim covers.
+Astronomical Almanac, as presented by [Mic88](@cite).
 
 ```@docs
 SolarPosition.Positioning.Michalsky
@@ -156,11 +153,7 @@ SolarPosition.Positioning.Michalsky
 ## [SOLPOS](@id solpos-algorithm)
 
 SOLPOS is the solar position and intensity routine of the National Laboratory of the
-Rockies, formerly NREL, documented in [SOLPOS](@cite). Its solar geometry evaluates the
-same almanac series as [Michalsky](@ref michalsky-algorithm), with the zenith and azimuth
-angles of [Iqb83](@cite) and the refraction correction of [Zim81](@cite). The port
-reproduces the original code, including its capped zenith angle and its 1950 to 2050 date
-window.
+Rockies, formerly NREL, documented in [SOLPOS](@cite).
 
 ```@docs
 SolarPosition.Positioning.SOLPOS

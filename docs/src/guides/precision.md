@@ -27,9 +27,8 @@ precision types never ride on the ~2.45e6 Julian Date.
 
 ## Refraction models carry their own precision
 
-A refraction model's pressure and temperature have an element type of their own, and the
-apparent angles are computed at it. The result type is the promotion of the two, so a
-narrow observer paired with a default model widens:
+A refraction model's own parameter type promotes with the observer's, so a narrow
+observer paired with a default model widens:
 
 ```@example precision
 (
@@ -39,34 +38,30 @@ narrow observer paired with a default model widens:
 )
 ```
 
-Construct the model at the observer's precision to keep the result narrow. Models without
-parameters never widen anything, and `DefaultRefraction` builds its model at the observer's
-precision, so the default path is unaffected.
+Construct the model at the observer's precision to keep the result narrow.
+`DefaultRefraction` builds its model at the observer's precision.
 
 ## Supported types
 
-- `Float64` is the default and the reference. Every algorithm agrees with a 256-bit
-  `BigFloat` computation to about 1e-11 degrees.
-- `Float32` trades a little accuracy for a modest speedup. The error stays within each
-  algorithm's own claimed accuracy.
+- `Float64` is the default.
+- `Float32` trades a little accuracy for a modest speedup.
 - `Float128` from [Quadmath.jl](https://github.com/JuliaMath/Quadmath.jl) gives quad
-  precision of roughly 1e-30 degrees for [`PSA`](@ref SolarPosition.Positioning.PSA),
+  precision for [`PSA`](@ref SolarPosition.Positioning.PSA),
   [`SPA`](@ref SolarPosition.Positioning.SPA),
   [`Walraven`](@ref SolarPosition.Positioning.Walraven), and
   [`Iqbal`](@ref SolarPosition.Positioning.Iqbal) at a large
   runtime cost.
 - `BigFloat` gives arbitrary precision. Raise it with `setprecision(BigFloat, bits)`.
-  This is the right tool for generating reference values.
 - `Float16` is not supported. The algorithm coefficients overflow its range and results
   are `NaN`.
 
 Note that ΔT is only known to about a second and is therefore always evaluated in
-`Float64`, which bounds the achievable absolute accuracy regardless of `T`.
+`Float64`.
 
 ## Accuracy and runtime
 
 The table below lists the maximum error against a 256-bit `BigFloat` reference and the
-single-threaded runtime relative to `Float64` for each algorithm. Errors were measured
+single-threaded runtime relative to `Float64`. Errors were measured
 over a grid of 125 combinations of dates from 2015 to 2035 and latitudes from 70°N to
 60°S, covering both elevation and azimuth.
 
@@ -84,11 +79,6 @@ over a grid of 125 combinations of dates from 2015 to 2035 and latitudes from 70
     [`NOAA`](@ref SolarPosition.Positioning.NOAA) and
     [`USNO`](@ref SolarPosition.Positioning.USNO) give wrong results at `Float128`
     until that is fixed upstream.
-
-`Float128` is a fixed 113-bit significand type backed by libquadmath, is allocation
-free, and costs roughly 100× `Float64`. `BigFloat` is arbitrary precision backed by
-MPFR, allocates every intermediate result, and costs another 3× to 5× on top of
-`Float128` at 256 bits.
 
 ## Automatic differentiation
 
@@ -126,11 +116,4 @@ Measured on 16 Julia threads on an 8-core AMD Ryzen 7 8845HS with
 | SPA       | `Float64`  | 1.94 µs    | 0.30 µs    | 6.4×    |
 | SPA       | `Float128` | 226 µs     | 29.7 µs    | 7.6×    |
 
-Times are per timestamp. The scaling follows arithmetic intensity. PSA at machine
-precision is so cheap that writing the output array dominates, and memory bandwidth
-limits the speedup to about 3×. SPA does enough trigonometry per timestamp to keep all
-cores busy and reaches the ideal scaling for 8 physical cores. `Float128` is pure
-software arithmetic and scales best of all, so threading recovers most of its cost:
-threaded `Float128` SPA is only about 15× slower than serial `Float64` SPA instead of
-118×. Threading and reduced precision also compose in the other direction, since
-threaded `Float32` SPA is 9.4× faster than serial `Float64`.
+Times are per timestamp.

@@ -52,8 +52,8 @@ SolarPosition.Refraction.NoRefraction
 ```
 
 !!! info
-    When using [`NoRefraction`](@ref SolarPosition.Refraction.NoRefraction)
-    (the default), the [`solar_position`](@ref SolarPosition.Positioning.solar_position)
+    When using [`NoRefraction`](@ref SolarPosition.Refraction.NoRefraction),
+    the [`solar_position`](@ref SolarPosition.Positioning.solar_position)
     function returns a [`SolPos`](@ref SolarPosition.Positioning.SolPos) struct
     containing only the true geometric angles (azimuth, elevation, zenith). In this
     case, no refraction correction is applied.
@@ -62,7 +62,7 @@ SolarPosition.Refraction.NoRefraction
 
 The [`DefaultRefraction`](@ref SolarPosition.Refraction.DefaultRefraction) type is a
 special marker that indicates to use the default refraction behavior for the selected
-solar position algorithm. For most algorithms, this means no refraction correction
+solar position algorithm. For some algorithms, this means no refraction correction
 (i.e., equivalent to [`NoRefraction`](@ref SolarPosition.Refraction.NoRefraction)).
 
 ```@docs

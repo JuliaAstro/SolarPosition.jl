@@ -232,7 +232,7 @@ automatically handles time zone conversions.
 - `dt::DateTime` or `dt::ZonedDateTime`: Single timestamp
 - `dts::AbstractVector`: Vector of timestamps (DateTime or ZonedDateTime)
 - `alg::SolarAlgorithm`: Solar positioning algorithm (default: `PSA()`)
-- `refraction::RefractionAlgorithm`: Atmospheric refraction correction (default: `NoRefraction()`)
+- `refraction::RefractionAlgorithm`: Atmospheric refraction correction (default: `DefaultRefraction()`)
 
 # Returns
 - For single timestamps:
@@ -293,7 +293,7 @@ pos_noaa = solar_position(obs, dt, NOAA())
 - **Single time**: `DateTime`, `ZonedDateTime`
 - **Multiple times**: `Vector{DateTime}`, `Vector{ZonedDateTime}`
 - **Algorithm**: Any `SolarAlgorithm` subtype
-- **Refraction**: Any `RefractionAlgorithm` subtype (default: `NoRefraction()`)
+- **Refraction**: Any `RefractionAlgorithm` subtype (default: `DefaultRefraction()`)
 
 # Time Zone Handling
 - `DateTime` inputs are assumed to be in UTC
@@ -312,8 +312,8 @@ result narrow. Models without parameters such as `ARCHER` never widen anything.
   `setprecision` for more correct digits. Note that ΔT is only known to about a second and
   is therefore always evaluated in `Float64`, which bounds the achievable absolute accuracy
   regardless of `T`.
-- **`Float128`** from Quadmath.jl: quad precision of ~1e-30° for `PSA`, `SPA`, and
-  `Walraven`. `NOAA` and `USNO` currently give wrong results at `Float128` because
+- **`Float128`** from Quadmath.jl: quad precision of ~1e-30° for `PSA`, `SPA`,
+  `Walraven`, and `Iqbal`. `NOAA` and `USNO` currently give wrong results at `Float128` because
   Quadmath.jl's `rem` uses round-to-nearest semantics, which breaks Base's `sind`/`cosd`
   degree reduction.
 - **`Float32`**: accurate and faster for every algorithm. A magnitude-safe time base keeps
@@ -400,7 +400,7 @@ Compute solar positions for all times in a table and add the results as new colu
 - `latitude, longitude, altitude` : Specify observer location directly.
 - `dt_col::Symbol` : Name of the datetime column (default: `:datetime`).
 - `alg::SolarAlgorithm` : Algorithm to use (default: `PSA()`).
-- `refraction::RefractionAlgorithm` : Refraction correction (default: `NoRefraction()`).
+- `refraction::RefractionAlgorithm` : Refraction correction (default: `DefaultRefraction()`).
 - `kwargs...` : Additional keyword arguments forwarded to the algorithm.
 
 # Returns

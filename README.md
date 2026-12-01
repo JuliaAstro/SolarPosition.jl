@@ -124,8 +124,7 @@ for accuracy figures and when the construction cost pays off.
 ## Automatic differentiation
 
 All algorithms are generic over the number type, so solar positions are differentiable
-with [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl) out of the box, with
-no extension package needed:
+with [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl) out of the box:
 
 ```julia
 using ForwardDiff
@@ -137,8 +136,7 @@ grad = ForwardDiff.gradient(
 ```
 
 The [autodiff guide](https://juliaastro.org/SolarPosition.jl/dev/guides/autodiff/) shows
-gradients through refraction models, panel orientation optimization, and a single axis
-tracker example.
+panel orientation optimization and a single axis tracker example.
 
 ## Refraction correction algorithms
 
@@ -171,7 +169,7 @@ have the corresponding package installed.
 The computation runs at the precision of the `Observer{T}` element type. `Float32`,
 `Float64`, `Float128` from Quadmath.jl, and `BigFloat` are all supported. The
 [precision guide](https://juliaastro.org/SolarPosition.jl/dev/guides/precision/) lists
-the measured accuracy and runtime of every algorithm at every precision we tested.
+the measured accuracy and runtime.
 
 ## How to Cite
 

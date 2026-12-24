@@ -11,6 +11,10 @@ Releases before v0.5.0 predate this file. See the
 
 ## unreleased
 
+### Changed
+
+- Benchmark results are now posted as comments on pull requests from forks
+
 ## v0.5.1 - 2026-12-01
 
 ### Added

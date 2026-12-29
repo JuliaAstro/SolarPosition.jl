@@ -11,6 +11,12 @@ Releases before v0.5.0 predate this file. See the
 
 ## unreleased
 
+### Fixed
+
+- Benchmarks run on pull requests again, after GitHub started blocking the
+  `pull_request_target` trigger by default
+  [#149](https://github.com/JuliaAstro/SolarPosition.jl/pull/149)
+
 ## v0.5.1 - 2026-12-01
 
 ### Added

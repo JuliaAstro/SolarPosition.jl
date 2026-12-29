@@ -12,7 +12,7 @@ jobs:
       matrix:
         julia-version: ["lts", "1", "pre"]
     steps:
-      - uses: MilesCranmer/AirspeedVelocity.jl@action-v1
+      - uses: MilesCranmer/AirspeedVelocity.jl@4b337e817bd175a1b2153b991989bfa305b49437 # action-v1.5.0
         with:
           julia-version: ${{ matrix.julia-version }}
           exeflags: "--threads=auto"

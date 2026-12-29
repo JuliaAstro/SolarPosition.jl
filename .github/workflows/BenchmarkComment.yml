@@ -11,4 +11,4 @@ jobs:
   comment:
     runs-on: ubuntu-latest
     steps:
-      - uses: MilesCranmer/AirspeedVelocity.jl/comment@action-v1
+      - uses: MilesCranmer/AirspeedVelocity.jl/comment@4b337e817bd175a1b2153b991989bfa305b49437 # action-v1.5.0
